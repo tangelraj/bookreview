@@ -1,0 +1,14 @@
+<!-- templates/reviews/review_form.html -->
+{% extends 'base.html' %}
+{% block title %}Review{% endblock %}
+
+{% block content %}
+<h3>{% if object %}Edit{% else %}Add{% endif %} Review</h3>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Submit</button>
+    <a href="{% url 'book-detail' object.book.pk %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
